@@ -1,0 +1,129 @@
+/* Импортируем шрифт Inter из Google Fonts.
+   wght@400;600 означает, что нам нужны обычный (400) и жирный (600) веса. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+:root {
+    --primary-color: #4f46e5;   /* Основной цвет (индиго) */
+    --primary-hover: #4338ca;   /* Цвет кнопки при наведении (чуть темнее) */
+    --bg-color: #f3f4f6;        /* Цвет фона всей страницы (светло-серый) */
+    --text-color: #1f2937;     /* Цвет основного текста (почти черный) */
+    --white: #ffffff;      /* Чистый белый для карточек */
+    --border-radius: 12px;   /* Радиус скругления углов */
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    /* Тень: состоит из двух слоев для придания мягкости и объема */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Настройки для всего "тела" страницы */
+
+body {
+    font-family: 'Inter', sans-serif;       /* Назначаем скачанный шрифт */
+    background-color: var(--bg-color);      /* Используем переменную фона */
+    color: var(--text-color);       /* Используем переменную текста */
+
+ /* Центрируем содержимое по центру экрана с помощью Flexbox */
+
+    display: flex;              /* Включаем гибкий контейнер */
+    justify-content: center;      /* Выравниваем по горизонтали */  
+    align-items: center;        /* Выравниваем по вертикали */
+    min-height: 100vh;         /* Высота body — минимум 100% высоты окна браузера */
+}
+
+.auth-card {
+    background: var(--white);             /* Белый фон карточки */
+    padding: 2.5rem;                        /* Большие внутренние отступы (40px) */
+    border-radius: var(--border-radius); /* Скругляем углы */
+    box-shadow: var(--shadow);          /* Добавляем тень из переменной */
+    width: 100%; ;                      /* На мобильных занимает всю ширину */
+    max-width: 400px;                   /* Но не шире 400px на компьютерах */
+}
+
+/* Заголовок внутри карточки */
+
+h1 {
+    margin-bottom: 1.5rem;    /* Отступ снизу, чтобы не прилипал к форме */
+    font-size: 1.5rem;        /* Размер шрифта (24px) */
+    text-align: center;     /* Текст по центру */
+}
+
+/* Группировка label + input */
+.form-group {
+    margin-bottom: 1.2rem;  /* Расстояние между блоками ввода */
+}
+
+/* Названия полей (Email, Пароль) */
+label {
+    display: block;         /* Делаем блочным, чтобы input упал на новую строку */
+    margin-bottom: 0.5rem;      /* Отступ до поля ввода */
+    font-size: 0.9rem;      /* Чуть меньше основного текста */
+    font-weight: 600;       /* Делаем шрифт жирнее */
+}
+
+/* Сами поля ввода текста */
+input {
+    width: 100%;            /* Растягиваем на всю ширину карточки */
+    padding: 0.75rem;       /* Комфортные внутренние отступы для текста */
+    border: 1px solid #d1d5db;      /* Тонкая серая рамка */
+    border-radius: 8px;         /* Скругление углов поля */
+    font-size: 1rem;            /* Текст внутри поля стандартного размера */
+    transition: border-color 0.2s;      /* Плавная смена цвета рамки при фокусе */
+}
+
+/* Состояние, когда мы кликнули в поле (фокус) */
+input:focus {
+    border-color: var(--primary-color); /* Рамка становится синей */
+    /* Добавляем легкое внешнее свечение */
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.btn {
+    border-radius: var(--border-radius);
+    background-color: var(--primary-color);
+    font-weight: 700;
+    width: 100%;
+    padding: 0.50rem;
+    font-size: 20px;
+    color: azure;
+    border-color: var(--primary-color);
+    transition: backgroung-color 0.3s
+}
+
+.btn:hover {
+    background-color: var(--primary-hover); /* Кнопка чуть темнеет */
+}
+
+.auth-footer {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.auth-footer a {
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+                
+.success-icon {
+    display: block;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 40px;   
+}
+
+.description {
+    display: block;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #6b7280;
+}
+
+.auth-footer button {
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: 700;
+}

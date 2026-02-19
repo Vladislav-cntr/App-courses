@@ -1,0 +1,220 @@
+:root {
+    --primary-color: #4f46e5;       /* Основной цвет (индиго) */
+    --primary-hover: #4338ca;       /* Цвет кнопки при наведении (чуть темнее) */
+    --bg-color: #f3f4f6;        /* Цвет фона всей страницы (светло-серый) */
+    --text-color: #1f2937;      /* Цвет основного текста (почти черный) */
+    --text-muted: #6b7280;      /* Цвет заднего фона справой стороны */
+    --white: #ffffff;       /* Чистый белый для карточек */
+    --border-radius: 12px;      /* Радиус скругления углов */
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    /* Тень: состоит из двух слоев для придания мягкости и объема */
+    --sidebar-width: 280px; /* Ширина боковой панели */
+}
+
+* {
+    margin: 0px;        /*Убирает внешние отступы у элемента */
+    padding: 0px;       /*Убирает внутренние отступы у элемента */
+}
+
+body {
+    font-family: 'Inter', sans-serif;   /* Изменение шрифта */
+    background-color: var(--bg-color);  /* Переменный фон */
+    color: var(--text-color);   /* Переменный текст */
+    display: flex;  /*Выравнивание в ряд */
+    min-height: 100vh;  /*Минимальная высота */
+}
+
+.sidebar {
+    width: var(--sidebar-width); /*Задаёт ширину элемента(нашего тулбар) */
+    background: var(--white);   /* Белый фон карточки */
+    box-shadow: var(--shadow);  /* Тень из переменной */
+    display: flex;      /*Выравнивание в ряд */
+    flex-direction: column;     /*Делает либо вертикал. или горизонт. */
+    padding: 2rem 1.5rem;   /* Внутренние отступы для текста */
+    position: fixed;    /*Элемент фиксирует к экрану, а не к странице */
+    height: 100vh;  /*100% высоты окна браузера */
+    z-index: 100;   /*Определяет насколько элемент выше других по слоям */
+}
+
+.profile-box {
+    text-align: center;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.avatar {
+    /*Ширина элемента = 80 пикселей */
+    width: 80px;
+
+    /*Высота элемента = 80 пикселей (получается квадрат 80×80) */
+    height: 80px;
+
+    /*Градиентный фон:
+    - 135deg : направление градиента (диагональ слева-снизу вправо-вверх) 
+    - var(--primary-color): начальный цвет (берётся из CSS-переменной)
+    - #818cf8: конечный цвет (светло-фиолетовый)*/
+    background: linear-gradient(135deg, var(--primary-color), #818cf8);
+
+    /*Цвет текста внутри = белый */
+    color: var(--white);
+
+    /*Закругление углов = 50% (превращает квадрат в круг) */
+    border-radius: 50%;
+
+    /*Включает flexbox (для выравнивания содержимого) */
+    display: flex;
+
+    /*Вертикальное центрирование содержимого (по оси Y) */
+    align-items: center;
+
+    /*Горизонтальное центрирование содержимого (по оси X) */
+    justify-content: center;
+
+    /*Размер шрифта = 1.8rem (примерно 28.8px если базовый = 16px)*/
+    font-size: 28px;
+
+    /*Жирность шрифта = 600 (поолужирный) */
+    font-weight: 600;
+
+    /*Внешние отступы: 
+    - 0: сверху
+    - auto: слева и справа (центрирует блок горизонтально)
+    - 1rem снизу (примерно 16px)*/
+    margin: 0 auto 16px;
+
+    /*Тень блока: 
+    - 0: смещение X (нет)
+    - 10px: смещение по Y (вниз)
+    - 15px: размытие
+    - -3px: распространение (сживает тень)
+    -rgba (79, 70, 229, 0.3): цвет тени (фиолетовый с прозрачностью 30%)*/
+    box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+}
+
+.profile-name {
+    font-weight: 600;
+    font-size: 20px;
+}
+
+/* .nav-list {
+    font-weight: 600;
+    font-size: 20px;
+    display: flex;
+    flex-direction: column; 
+    text-decoration: none;
+    color: var(--text-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+} */
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.nav-link {
+    padding: 15px 25px;
+    background: var(--white);
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    transition: all 0.2s ease;
+    font-size: 20px;
+}
+
+.nav-link:hover {
+    transform: translateY(-3px);
+    color: var(--primary-color);
+}
+
+.nav-link.active {
+    color: var(--white);
+    background: var(--primary-color);
+}
+
+.nav-link.logout:hover {
+    background: rgb(191, 74, 74);
+    color: rgb(51, 47, 47);
+}
+
+.main-content {
+    margin-left: var(--sidebar-width);
+    flex-grow: 1;
+    padding: 3rem;
+}
+
+/* .welcome-header {
+    margin-bottom: 2.5rem;
+} */
+
+.welcome-header {
+    margin-bottom: 2.5rem;
+}
+
+.welcome-header h1 {
+    margin-left: 40px;
+    margin-bottom: 10px;
+    font-size: 2rem;
+}
+
+.welcome-header p {
+    margin-left: 40px;
+    color: var(--text-muted);
+}
+
+.stats_container {
+    display: grid;
+    /* Включаем CSS Grid — элемент становится grid-контейнером */
+
+    gap: 30px;
+    /* Создаём колонки:
+       repeat(...) — повторяем шаблон колонок
+       auto-fit — автоматически добавляет столько колонок, сколько помещается в контейнер
+       minmax(250px, 1fr) — каждая колонка:
+           минимум 250px
+           максимум 1fr (занимает равную долю доступного пространства)
+       В итоге: адаптивная сетка, где карточки не меньше 250px
+    */
+
+
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    /* Расстояние между строками и колонками (и по горизонтали, и по вертикали) */
+}
+
+.stat_card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    border: 1px solid transparent;
+    margin-left: 40px;
+    transition: border-color 0.2s;
+}
+
+.stat_card:hover {
+    border-color: var(--primary-color);
+}
+
+.stat-label {
+    display: block;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.stat-value {
+    font-size: 25px;
+    font-weight: 600;
+    color: var(--text-color);
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
